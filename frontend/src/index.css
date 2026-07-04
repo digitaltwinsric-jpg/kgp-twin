@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cyber-blue: #00d4ff;
+  --cyber-green: #00ff88;
+  --cyber-red: #ff3366;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #0a0e17;
+  color: #e0e0e0;
+  overflow: hidden;
+}
+
+#cesiumContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.cesium-viewer-bottom,
+.cesium-viewer-animationContainer,
+.cesium-viewer-timelineContainer,
+.cesium-viewer-fullscreenContainer {
+  display: none !important;
+}
+
+.sidebar-glass {
+  background: rgba(17, 24, 39, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.cyber-button {
+  @apply px-4 py-2 rounded-lg font-semibold transition-all duration-300;
+  background: linear-gradient(135deg, #1e3a5f 0%, #0d1926 100%);
+  border: 1px solid #00d4ff;
+  color: #00d4ff;
+}
+
+.cyber-button:hover {
+  background: linear-gradient(135deg, #00d4ff 0%, #1e3a5f 100%);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+}
+
+.cyber-button-active {
+  background: linear-gradient(135deg, #00d4ff 0%, #1e3a5f 100%);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+}
+
+.stat-card {
+  @apply p-4 rounded-lg;
+  background: rgba(30, 58, 95, 0.3);
+  border: 1px solid rgba(0, 212, 255, 0.15);
+}
+
+.glow-text {
+  text-shadow: 0 0 10px currentColor;
+}
+
+@keyframes flood-rise {
+  0% { height: 0; }
+  100% { height: var(--target-height); }
+}
+
+.flood-polygon {
+  animation: flood-rise 10s ease-out forwards;
+}

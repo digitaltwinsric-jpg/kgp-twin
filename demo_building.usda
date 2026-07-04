@@ -1,0 +1,285 @@
+#usda 1.0
+("KGP-Twin Semantic BIM"
+    defaultPrim = "World")
+
+def Xform "World" {
+    def Xform "SemanticBIM" {
+        token info:semanticType = "BIM_Model"
+        token info:buildingID = "TechHall"
+        int info:totalElements = 12
+        int info:roomCount = 4
+        int info:pipeCount = 3
+
+        def Xform "Ladies_Hostel_1" {
+            double3 xformOp:translate = (-200, 0, 100)
+
+            # --- Semantic Metadata ---
+            token customData:semanticType = "room"
+            token customData:buildingID = "Building_A"
+            token customData:sensorBoundID = "sensor_A01"
+            token customData:ifcGlobalID = "IfcSpace_001"
+
+            def Cube "geometry" {
+                float size = 1.0
+                double3 xformOp:scale = (30, 15, 25)
+                rel material:binding = [room]
+            }
+
+            # --- Physics Collision (for flood simulation) ---
+            def Mesh "collisionMesh" {
+                int[] faceVertexIndices = [0, 1, 2, 0, 2, 3, 4, 6, 5, 4, 7, 6,
+                    0, 4, 5, 0, 5, 1, 2, 6, 7, 2, 7, 3, 0, 3, 7, 0, 7, 4,
+                    1, 5, 6, 1, 6, 2]
+                point3[] points = [
+                    (-15.0, -7.5, -12.5),
+                    (15.0, -7.5, -12.5),
+                    (15.0, -7.5, 12.5),
+                    (-15.0, -7.5, 12.5),
+                    (-15.0, 7.5, -12.5),
+                    (15.0, 7.5, -12.5),
+                    (15.0, 7.5, 12.5),
+                    (-15.0, 7.5, 12.5)
+                ]
+            }
+        }
+
+        def Xform "Ladies_Hostel_2" {
+            double3 xformOp:translate = (50, 0, 150)
+
+            # --- Semantic Metadata ---
+            token customData:semanticType = "room"
+            token customData:buildingID = "Building_B"
+            token customData:sensorBoundID = "sensor_B01"
+            token customData:ifcGlobalID = "IfcSpace_002"
+
+            def Cube "geometry" {
+                float size = 1.0
+                double3 xformOp:scale = (30, 15, 25)
+                rel material:binding = [room]
+            }
+
+            # --- Physics Collision (for flood simulation) ---
+            def Mesh "collisionMesh" {
+                int[] faceVertexIndices = [0, 1, 2, 0, 2, 3, 4, 6, 5, 4, 7, 6,
+                    0, 4, 5, 0, 5, 1, 2, 6, 7, 2, 7, 3, 0, 3, 7, 0, 7, 4,
+                    1, 5, 6, 1, 6, 2]
+                point3[] points = [
+                    (-15.0, -7.5, -12.5),
+                    (15.0, -7.5, -12.5),
+                    (15.0, -7.5, 12.5),
+                    (-15.0, -7.5, 12.5),
+                    (-15.0, 7.5, -12.5),
+                    (15.0, 7.5, -12.5),
+                    (15.0, 7.5, 12.5),
+                    (-15.0, 7.5, 12.5)
+                ]
+            }
+        }
+
+        def Xform "Technology_Hall" {
+            double3 xformOp:translate = (0, 0, -100)
+
+            # --- Semantic Metadata ---
+            token customData:semanticType = "room"
+            token customData:buildingID = "TechHall"
+            token customData:sensorBoundID = "sensor_C01"
+            token customData:ifcGlobalID = "IfcSpace_003"
+
+            def Cube "geometry" {
+                float size = 1.0
+                double3 xformOp:scale = (50, 20, 40)
+                rel material:binding = [room]
+            }
+
+            # --- Physics Collision (for flood simulation) ---
+            def Mesh "collisionMesh" {
+                int[] faceVertexIndices = [0, 1, 2, 0, 2, 3, 4, 6, 5, 4, 7, 6,
+                    0, 4, 5, 0, 5, 1, 2, 6, 7, 2, 7, 3, 0, 3, 7, 0, 7, 4,
+                    1, 5, 6, 1, 6, 2]
+                point3[] points = [
+                    (-25.0, -10.0, -20.0),
+                    (25.0, -10.0, -20.0),
+                    (25.0, -10.0, 20.0),
+                    (-25.0, -10.0, 20.0),
+                    (-25.0, 10.0, -20.0),
+                    (25.0, 10.0, -20.0),
+                    (25.0, 10.0, 20.0),
+                    (-25.0, 10.0, 20.0)
+                ]
+            }
+        }
+
+        def Xform "Hall_6" {
+            double3 xformOp:translate = (-100, 0, -50)
+
+            # --- Semantic Metadata ---
+            token customData:semanticType = "room"
+            token customData:buildingID = "Hall_6"
+            token customData:sensorBoundID = "sensor_H01"
+            token customData:ifcGlobalID = "IfcSpace_004"
+
+            def Cube "geometry" {
+                float size = 1.0
+                double3 xformOp:scale = (25, 12, 20)
+                rel material:binding = [room]
+            }
+
+            # --- Physics Collision (for flood simulation) ---
+            def Mesh "collisionMesh" {
+                int[] faceVertexIndices = [0, 1, 2, 0, 2, 3, 4, 6, 5, 4, 7, 6,
+                    0, 4, 5, 0, 5, 1, 2, 6, 7, 2, 7, 3, 0, 3, 7, 0, 7, 4,
+                    1, 5, 6, 1, 6, 2]
+                point3[] points = [
+                    (-12.5, -6.0, -10.0),
+                    (12.5, -6.0, -10.0),
+                    (12.5, -6.0, 10.0),
+                    (-12.5, -6.0, 10.0),
+                    (-12.5, 6.0, -10.0),
+                    (12.5, 6.0, -10.0),
+                    (12.5, 6.0, 10.0),
+                    (-12.5, 6.0, 10.0)
+                ]
+            }
+        }
+
+        def Xform "HVAC_Main_Supply" {
+            double3 xformOp:translate = (0, 10, -80)
+
+            # --- Semantic Metadata ---
+            token customData:semanticType = "pipe"
+            token customData:buildingID = "TechHall"
+            token customData:sensorBoundID = "sensor_pipe_01"
+            token customData:ifcGlobalID = "IfcFlow_001"
+
+            def Cube "geometry" {
+                float size = 1.0
+                double3 xformOp:scale = (2, 2, 60)
+            }
+        }
+
+        def Xform "HVAC_Return_Duct" {
+            double3 xformOp:translate = (5, 10, -80)
+
+            # --- Semantic Metadata ---
+            token customData:semanticType = "pipe"
+            token customData:buildingID = "TechHall"
+            token customData:sensorBoundID = "sensor_pipe_02"
+            token customData:ifcGlobalID = "IfcFlow_002"
+
+            def Cube "geometry" {
+                float size = 1.0
+                double3 xformOp:scale = (1.5, 1.5, 60)
+            }
+        }
+
+        def Xform "Water_Main" {
+            double3 xformOp:translate = (-50, -2, 0)
+
+            # --- Semantic Metadata ---
+            token customData:semanticType = "pipe"
+            token customData:buildingID = "Campus"
+            token customData:sensorBoundID = "sensor_pipe_03"
+            token customData:ifcGlobalID = "IfcFlow_003"
+
+            def Cube "geometry" {
+                float size = 1.0
+                double3 xformOp:scale = (1, 1, 200)
+            }
+        }
+
+        def Xform "North_Wall" {
+            double3 xformOp:translate = (0, 7, -120)
+
+            # --- Semantic Metadata ---
+            token customData:semanticType = "wall"
+            token customData:buildingID = "TechHall"
+            token customData:sensorBoundID = "sensor_wall_01"
+            token customData:ifcGlobalID = "IfcWall_001"
+
+            def Cube "geometry" {
+                float size = 1.0
+                double3 xformOp:scale = (50, 15, 0.3)
+            }
+        }
+
+        def Xform "South_Wall" {
+            double3 xformOp:translate = (0, 7, -80)
+
+            # --- Semantic Metadata ---
+            token customData:semanticType = "wall"
+            token customData:buildingID = "TechHall"
+            token customData:sensorBoundID = "sensor_wall_02"
+            token customData:ifcGlobalID = "IfcWall_002"
+
+            def Cube "geometry" {
+                float size = 1.0
+                double3 xformOp:scale = (50, 15, 0.3)
+            }
+        }
+
+        def Xform "East_Wall" {
+            double3 xformOp:translate = (25, 7, -100)
+
+            # --- Semantic Metadata ---
+            token customData:semanticType = "wall"
+            token customData:buildingID = "TechHall"
+            token customData:sensorBoundID = "sensor_wall_03"
+            token customData:ifcGlobalID = "IfcWall_003"
+
+            def Cube "geometry" {
+                float size = 1.0
+                double3 xformOp:scale = (0.3, 15, 40)
+            }
+        }
+
+        def Xform "West_Wall" {
+            double3 xformOp:translate = (-25, 7, -100)
+
+            # --- Semantic Metadata ---
+            token customData:semanticType = "wall"
+            token customData:buildingID = "TechHall"
+            token customData:sensorBoundID = "sensor_wall_04"
+            token customData:ifcGlobalID = "IfcWall_004"
+
+            def Cube "geometry" {
+                float size = 1.0
+                double3 xformOp:scale = (0.3, 15, 40)
+            }
+        }
+
+        def Xform "Ground_Floor" {
+            double3 xformOp:translate = (0, 0, -100)
+
+            # --- Semantic Metadata ---
+            token customData:semanticType = "slab"
+            token customData:buildingID = "TechHall"
+            token customData:sensorBoundID = "sensor_slab_01"
+            token customData:ifcGlobalID = "IfcSlab_001"
+
+            def Cube "geometry" {
+                float size = 1.0
+                double3 xformOp:scale = (50, 0.3, 40)
+            }
+        }
+
+        # --- Materials ---
+        def Material "room" {
+            def Shader "primvarsShader" {
+                token info:id = "UsdPrimvarReader_color"
+                float3 inputs:vardefault = (0.2, 0.5, 0.9)
+                token inputs:varname = "primvars:displayColor"
+                float outputs:result
+            }
+            def Shader "surfaceShader" {
+                token info:id = "UsdPreviewSurface"
+                float3 inputs:diffuseColor = (0.2, 0.5, 0.9)
+                float inputs:opacity = 0.5
+                int inputs:opacityThreshold = 0
+                token inputs:info:id = "UsdPreviewSurface"
+                float outputs:result
+            }
+            token outputs:surface.connect = </World/SemanticBIM/surfaceShader.outputs:result>
+        }
+
+    }
+}

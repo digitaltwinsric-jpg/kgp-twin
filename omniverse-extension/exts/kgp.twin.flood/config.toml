@@ -1,0 +1,19 @@
+[package]
+version = "1.0.0"
+title = "KGP-Twin Flood Simulation"
+description = "Digital Twin CFD flood simulation using PhysX 5 particles"
+category = "Simulation"
+keywords = ["flood", "cfd", "physx", "digital-twin", "kgp"]
+changelog = "doc/CHANGELOG.md"
+readme = "doc/README.md"
+icon = "data/icon.png"
+
+[dependencies]
+"omni.kit.app" = {}
+"omni.usd" = {}
+"omni.physx" = {}
+"omni.physx.ui" = {}
+"omni.ui" = {}
+
+[[python.module]]
+name = "kgp.twin.flood"

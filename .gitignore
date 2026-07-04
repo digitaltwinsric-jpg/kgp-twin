@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Database
+*.db
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+frontend/dist/
+
+# Omniverse
+omniverse-extension/exts/*/
+!omniverse-extension/exts/kgp.twin.flood/
+
+# Models (tracked via joblib)
+*.joblib
+
+# Environment
+.env
+.env.local
+
+# Logs
+*.log
